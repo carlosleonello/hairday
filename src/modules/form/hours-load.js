@@ -7,7 +7,7 @@ const hours = document.getElementById("hours")
 export function hoursLoad ({date, dailySchedules}) {
     hours.innerHTML = ""
 
-    const unavailableHours = dailySchedules.map((schedule) => dayjs(schedule.when).format("HH:mm"))
+    const unavailableHours = dailySchedules.map((schedule) => dayjs(schedule.when).format("H:mm"))
 
     const opening = openingHours.map((hour) => {
         const [scheduleHour] = hour.split(":")
@@ -33,7 +33,7 @@ export function hoursLoad ({date, dailySchedules}) {
             hourHeaderAdd ("Manhã")
         } else if (hour === "13:00") {
             hourHeaderAdd ("Tarde")
-        } else if (hour === "18:00") {
+        } else if (hour === "19:00") {
             hourHeaderAdd ("Noite")
         }
 
